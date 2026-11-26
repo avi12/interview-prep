@@ -18,14 +18,12 @@ class HidReport
     [DataMember(Name = "report")] public string Report;
 }
 
-#pragma warning disable 0649
 [DataContract]
 class HostCommand
 {
-    [DataMember(Name = "type")] public string Type;
-    [DataMember(Name = "reports")] public HidReport[] Reports;
+    [DataMember(Name = "type")] public string Type = null;
+    [DataMember(Name = "reports")] public HidReport[] Reports = null;
 }
-#pragma warning restore 0649
 
 [DataContract]
 class HostEvent
