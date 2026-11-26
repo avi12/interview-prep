@@ -7,8 +7,8 @@ export const API_KEY_ENV = "GEMINI_API_KEY";
 export const VOICE_STATUS_ITEM_ID = "voiceTutor";
 export const VOICE_BUILD_RELATIVE_DIR = "apps/gemini-live/.output-voice";
 export const EXTENSION_BUILD_RELATIVE_DIR = "apps/gemini-live/.output/chrome-mv3";
-export const EXTENSION_BUILD_COMMAND = "pnpm --filter @interview-prep/gemini-live build";
-export const VOICE_BUILD_COMMAND = "pnpm --filter @interview-prep/gemini-live build:voice";
+export const EXTENSION_BUILD_COMMAND = "bun run --filter @interview-prep/gemini-live build";
+export const VOICE_BUILD_COMMAND = "bun run --filter @interview-prep/gemini-live build:voice";
 export const API_KEY_CREATE_URL = "https://aistudio.google.com/apikey";
 export const API_PRICING_URL = "https://ai.google.dev/gemini-api/docs/pricing";
 

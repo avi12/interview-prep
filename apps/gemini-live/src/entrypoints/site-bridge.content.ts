@@ -11,7 +11,7 @@ import { loadEngine } from "@/lib/settings.ts";
 import { SiteBridgeMessage, siteMessenger, voiceStatusOfSession } from "@/lib/site-bridge.ts";
 
 const API_KEY_ENGINE_NEEDS_LOCAL_SERVER =
-  "The extension is set to your API key, which only works with the local server (pnpm start). Pick your Gemini subscription in the extension popup";
+  "The extension is set to your API key, which only works with the local server (bun run start). Pick your Gemini subscription in the extension popup";
 
 export default defineContentScript({
   matches: GEMINI_LIVE_PAGE_MATCHES,

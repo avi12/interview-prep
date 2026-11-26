@@ -167,7 +167,7 @@ Open `password.ts` in your copy. It exports two async functions.
 - `verifyPassword({ password, stored })` reads the settings **from the string**, derives again, and compares with `timingSafeEqual`
 - Anything that is not a valid stored string returns `false`, and it never throws. That includes an empty salt or an empty hash, which must never accept any password
 
-Run the tests from the Run button, or `pnpm lesson test auth/02-password-storage`.
+Run the tests from the Run button, or `bun run lesson test auth/02-password-storage`.
 
 ```narrate
 Your turn. Write two functions for storing passwords. The first one hashes a password with scrypt and returns one string that holds the settings, the salt and the hash. The second one reads the settings from that string, derives the key again, and compares in constant time. Anything malformed must return false and never throw, and an empty salt or hash must never accept a password. Press Run my tests when you are ready.

@@ -196,8 +196,8 @@ function publish({ version, assets }: { version: string; assets: string[] }) {
 
 function main() {
   mustRunCommand({
-    command: "pnpm",
-    args: ["--dir", EXTENSION_DIR, "zip"]
+    command: "bun",
+    args: ["run", "--cwd", EXTENSION_DIR, "zip"]
   });
   const { version, key: manifestKey } = readManifest();
   const keyPath = ensureSigningKey();

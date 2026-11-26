@@ -21,7 +21,7 @@ const RECONNECT_MS = 10_000;
 const TEACH_PRESS_TIMEOUT_MS = 15_000;
 const TEACH_RELEASE_TIMEOUT_MS = 3000;
 const HOST_MISSING_TEXT =
-  "The key helper is not running. Install it with: pnpm --filter @interview-prep/gemini-live mic-key:install";
+  "The key helper is not running. Install it with: bun run --filter @interview-prep/gemini-live mic-key:install";
 const BUSY_TEXT = "Already waiting for a key";
 const NO_PRESS_TEXT = "No key press arrived. Try again and press the key on its own";
 const SAME_KEY_TEXT = "That is the mic key itself. Press the key you hold with it";

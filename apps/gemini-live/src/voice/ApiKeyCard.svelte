@@ -12,7 +12,7 @@
 
   const SAVE_FAILED_TEXT = "Could not save the key. Is the trainer still running?";
   const REMOVE_FAILED_TEXT = "Could not remove the key. Is the trainer still running?";
-  const UNREACHABLE_TEXT = "Could not reach the trainer's VS Code extension. Start the trainer with pnpm start, then reload this page.";
+  const UNREACHABLE_TEXT = "Could not reach the trainer's VS Code extension. Start the trainer with bun run start, then reload this page.";
 
   const { apiKey, isLoaded, onchange }: {
     apiKey: ApiKeyResponse | null;

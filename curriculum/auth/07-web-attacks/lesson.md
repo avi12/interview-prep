@@ -197,7 +197,7 @@ Open `defenses.ts` in your copy. Three small functions:
 - `createCsrfToken({ getRandomBytes? })`: 32 random bytes as base64url
 - `isCsrfRequestAllowed({ method, sessionToken, submittedToken })`: safe methods (`GET`, `HEAD`, `OPTIONS`, any letter case; RFC 9110 lists `TRACE` too, but we treat it as unknown) pass. Every other method, including ones you do not know, needs a **non-empty** submitted token equal to the session token, compared in constant time
 
-Run the tests from the Run button, or `pnpm lesson test auth/07-web-attacks`.
+Run the tests from the Run button, or `bun run lesson test auth/07-web-attacks`.
 
 ```narrate
 Your turn. Write three small defenses. One escapes the five dangerous characters in a single pass. One makes a random token for cross site request forgery protection. The last decides whether a request is allowed: safe methods pass, and every other method needs a non-empty token that matches the session token, compared in constant time. Press Run my tests when you are ready.

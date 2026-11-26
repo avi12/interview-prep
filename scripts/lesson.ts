@@ -83,7 +83,7 @@ async function testLesson(id: string) {
 
   console.log(
     isPass
-      ? "\nPASS - next lesson: pnpm lesson next"
+      ? "\nPASS - next lesson: bun run lesson next"
       : "\nNot yet - read the first failing test, fix one thing, run again"
   );
   process.exitCode = isPass ? 0 : 1;
@@ -92,7 +92,7 @@ async function testLesson(id: string) {
 function markDone(id: string) {
   const lesson = findLesson(id);
   if (lesson.hasExercise) {
-    console.log(`${lesson.id} has an exercise: pass its tests with pnpm lesson test ${lesson.id}`);
+    console.log(`${lesson.id} has an exercise: pass its tests with bun run lesson test ${lesson.id}`);
     process.exitCode = 1;
     return;
   }
@@ -101,7 +101,7 @@ function markDone(id: string) {
     id: lesson.id,
     isPass: true
   });
-  console.log("Marked done - next lesson: pnpm lesson next");
+  console.log("Marked done - next lesson: bun run lesson next");
 }
 
 function resetLesson(id: string) {
@@ -133,7 +133,7 @@ const COMMANDS: Record<string, () => unknown> = {
 const handler = COMMANDS[command];
 if (!handler) {
   console.log(
-    "Usage: pnpm lesson <list|open|test|reset|done> <lesson-id> [--solution]   |   pnpm lesson next [backend|analyst|ai]"
+    "Usage: bun run lesson <list|open|test|reset|done> <lesson-id> [--solution]   |   bun run lesson next [backend|analyst|ai]"
   );
   process.exit(1);
 }

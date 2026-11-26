@@ -97,14 +97,14 @@ function buildStep({ label, args, outputs }: { label: string; args: string[]; ou
     label,
     plan: () => [
       toCommandLine({
-        command: "pnpm",
+        command: "bun",
         args
       }),
       `expect ${outputs.join(", ")}`
     ],
     async run() {
       mustRunCommand({
-        command: "pnpm",
+        command: "bun",
         args
       });
       assertOutputs(outputs);
@@ -288,17 +288,17 @@ const smokeStep: Step = {
 const STEPS: Step[] = [
   buildStep({
     label: "build lessons",
-    args: ["build"],
+    args: ["run", "build"],
     outputs: ROOT_BUILD_OUTPUTS
   }),
   buildStep({
     label: "self-host the test engines",
-    args: ["build:engines"],
+    args: ["run", "build:engines"],
     outputs: ENGINE_OUTPUTS
   }),
   buildStep({
     label: "build the web app",
-    args: ["-C", WEB_APP_DIR, "build"],
+    args: ["run", "--cwd", WEB_APP_DIR, "build"],
     outputs: WEB_BUILD_OUTPUTS
   }),
   imageStep,

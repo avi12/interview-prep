@@ -12,12 +12,12 @@ The **course content** lives entirely in `curriculum/`, and the **tooling** in `
 
 Follow `.claude/skills/extend-curriculum/SKILL.md`. It is plain markdown, so any agent can follow it step by step. It covers adding a lesson, a track or a role, reordering the path, retargeting the course to a new learner, and adding an exercise language.
 
-The rules a lesson must meet live in one place, `curriculum/AUTHORING.md`, and `pnpm verify` enforces them. The learner the course is written for is described in `curriculum/LEARNER.md`.
+The rules a lesson must meet live in one place, `curriculum/AUTHORING.md`, and `bun run verify` enforces them. The learner the course is written for is described in `curriculum/LEARNER.md`.
 
 | File                            | Owns                                                                         |
 | ------------------------------- | ---------------------------------------------------------------------------- |
 | `curriculum/LEARNER.md`         | who the course is for and how they learn                                     |
-| `curriculum/AUTHORING.md`       | the lesson format and every rule `pnpm verify` checks                        |
+| `curriculum/AUTHORING.md`       | the lesson format and every rule `bun run verify` checks                     |
 | `curriculum/tracks.json`        | tracks (id, title, blurb), in display order                                  |
 | `curriculum/roles.json`         | target roles (id, title), used for each lesson's `roles` and the role picker |
 | `curriculum/path.json`          | the study cycle: which track a learner draws the next lesson from            |
@@ -27,19 +27,19 @@ The rules a lesson must meet live in one place, `curriculum/AUTHORING.md`, and `
 ## Commands
 
 ```sh
-pnpm install
-pnpm start                 # build lessons, install the extension, open VS Code in the browser
-pnpm dev                   # same, but rebuilds on save: extension changes restart its host, lesson changes refresh the panel
-pnpm lesson list | next | open <id> | test <id> | reset <id>
-pnpm verify [track]        # structure rules, solution passes, starter fails
-pnpm build                 # lessons -> dist/, plus each lesson's tests and starter for the browser runner (never solutions)
-pnpm build:engines         # self-host esbuild-wasm, PGlite and Pyodide (with its wheels) in dist/runner/engines
-pnpm test:browser-runner   # grade every ts, sql and py lesson in headless Chrome: starter fails, solution passes
+bun install
+bun run start                 # build lessons, install the extension, open VS Code in the browser
+bun run dev                   # same, but rebuilds on save: extension changes restart its host, lesson changes refresh the panel
+bun run lesson list | next | open <id> | test <id> | reset <id>
+bun run verify [track]        # structure rules, solution passes, starter fails
+bun run build                 # lessons -> dist/, plus each lesson's tests and starter for the browser runner (never solutions)
+bun run build:engines         # self-host esbuild-wasm, PGlite and Pyodide (with its wheels) in dist/runner/engines
+bun run test:browser-runner   # grade every ts, sql and py lesson in headless Chrome: starter fails, solution passes
 ```
 
-Before every commit run `pnpm lint && pnpm svelte:check && pnpm typecheck && pnpm fallow`. Run `pnpm verify` when lessons change, `pnpm test:browser-runner` when `curriculum/_kit/` or `apps/web/src/runner/` changes, and `pnpm -C apps/gemini-live compile` and `test` when the Gemini app changes.
+Before every commit run `bun run lint && bun run svelte:check && bun run typecheck && bun run fallow`. Run `bun run verify` when lessons change, `bun run test:browser-runner` when `curriculum/_kit/` or `apps/web/src/runner/` changes, and `bun run --cwd apps/gemini-live compile` and `test` when the Gemini app changes.
 
-After a bug fix or feature that changes the web trainer, its lessons or the extension it runs, pass those checks and then run `pnpm deploy:web`, so the live site at https://avi-interview-prep.web.app always runs the latest version. Open pages pick it up on their own within a minute.
+After a bug fix or feature that changes the web trainer, its lessons or the extension it runs, pass those checks and then run `bun run deploy:web`, so the live site at https://avi-interview-prep.web.app always runs the latest version. Open pages pick it up on their own within a minute.
 
 ## Code style
 
@@ -86,7 +86,7 @@ The two channels the library does not cover keep the same shape: the native mess
 
 - `main` is the default branch
 - One self-contained logical change per commit, with a message that says what changed and why
-- There is no commit hook, as in youtube-semi-sub: run `pnpm lint` before every commit, and fix the code, never the rules
+- There is no commit hook, as in youtube-semi-sub: run `bun run lint` before every commit, and fix the code, never the rules
 
 ## License
 
@@ -94,7 +94,7 @@ Apache License 2.0. Keep `LICENSE` and `NOTICE` in every copy and fork. `NOTICE`
 
 ## Linting
 
-- `pnpm lint` runs `avi12-lint` (oxfmt, stylelint, ESLint, oxlint, tsrs) on the shared presets from `avi12/lint-config` (pinned tag in `package.json`); `pnpm lint:fix` applies the fixers
+- `bun run lint` runs `avi12-lint` (oxfmt, stylelint, ESLint, oxlint, tsrs) on the shared presets from `avi12/lint-config` (pinned tag in `package.json`); `bun run lint:fix` applies the fixers
 - Overrides live in `.oxlintrc.json` as file lists (JSON has no reason field), and their reasons are here
 - `house/positional-parameters` is off for files whose signature is fixed by a caller: `apps/gemini-live/src/lib/live-api/mic-worklet.ts` (AudioWorklet), `apps/gemini-live/scripts/cdp.ts`, `apps/vscode-ext/src/extension.ts`, `storageMemento.ts` and `test/vscodeFake.ts` (the VS Code API shape), `apps/web/server/security.ts`, `apps/web/src/runner/ts/expect.ts`, `host-modules.ts`, `node/**` and `apps/web/src/test/memory-storage.ts` (they mirror Node, Vitest or Web Storage signatures), `curriculum/_kit/fakeModel.ts` (mirrors the model SDK), and `scripts/lib/query-result.ts`, `render.ts` and `text-table.ts` (`Array.map` callbacks take `(item, index)` and `func-style` requires a function declaration, not an arrow)
 - Open defects in `avi12/lint-config`, fixed upstream in 0.4.7: `@stylistic/function-paren-newline` fights oxfmt, `house/google-syntax` bans `never` return types, and `expand-nested-type-literal` can loop; keep the workarounds already in the code until the bump

@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/getfallow/fallow/main/schema/fallowrc.json",
-  "extends": ["./node_modules/fallow-config-avi12/fallow.json"],
+  "extends": ["./node_modules/lint-config/packages/fallow-config/fallow.json"],
   "entry": [
     "apps/gemini-live/src/entrypoints/**",
     "apps/gemini-live/src/voice/main.ts",
@@ -35,17 +35,14 @@
   },
   "ignorePatterns": ["curriculum/**", ".claude/worktrees/**", "vendor/**"],
   "ignoreDependencies": [
+    "lint-config",
+    "stylelint-config-ccb",
+    "typescript-eslint",
+    "globals",
     "@electric-sql/pglite",
     "postcss-html",
     "monaco-editor",
-    "avi12-lint",
-    "svelte-check",
-    "eslint-config-avi12",
-    "fallow-config-avi12",
-    "oxlint-config-avi12",
-    "oxlint-plugin-naming",
-    "stylelint-config-avi12",
-    "oxfmt-config-avi12"
+    "svelte-check"
   ],
   "ignoreExports": [
     {

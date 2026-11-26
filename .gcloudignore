@@ -1,8 +1,7 @@
 /*
 !/.gcloudignore
 !/package.json
-!/pnpm-lock.yaml
-!/pnpm-workspace.yaml
+!/bun.lock
 
 !/apps/
 /apps/*

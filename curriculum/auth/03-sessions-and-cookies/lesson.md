@@ -165,7 +165,7 @@ Open `sessions.ts` in your copy. It exports three things.
 
 `login` must give a **new** id and kill the old one. `get` returns nothing once `now() >= expiresAt`. The clock is injected, so tests never wait.
 
-Run the tests from the Run button, or `pnpm lesson test auth/03-sessions-and-cookies`.
+Run the tests from the Run button, or `bun run lesson test auth/03-sessions-and-cookies`.
 
 ```narrate
 Your turn. Build three pieces: a session id generator with at least one hundred twenty eight bits of randomness, a function that writes the session cookie with the safe attributes, and a session manager. Logging in must give a brand new id and destroy the old one, and an expired session must come back empty. The clock is injected, so the tests never wait. Press Run my tests when you are ready.

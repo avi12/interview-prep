@@ -176,7 +176,7 @@ Say: I decoupled placing an order from its side effects with a domain event. A n
 
 The tests bring a listener and an event type you have never seen. If `placeOrder` or the bus names one, it fails.
 
-Run `pnpm lesson test oop/06-observer-and-domain-events`.
+Run `bun run lesson test oop/06-observer-and-domain-events`.
 
 ```narrate
 Build an event bus, a place order function, and two listeners. The bus calls listeners in the order they subscribed, waits for each one, and sends a failing listener's error to a handler while the rest still run. Placing an order saves it first and then publishes the event. The stock and loyalty listeners react to it. Neither the bus nor place order may name a listener. Press Run my tests when you are ready.

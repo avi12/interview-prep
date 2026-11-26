@@ -15,7 +15,7 @@ The scripts never change your gcloud config. They pass `--account` and `--projec
 ## One-time setup
 
 ```sh
-pnpm setup:gcp --billing-account=XXXXXX-XXXXXX-XXXXXX
+bun run setup:gcp --billing-account=XXXXXX-XXXXXX-XXXXXX
 ```
 
 Each step checks first and prints whether it acted or skipped, so running it again is safe. `--dry-run` prints every command and request without sending anything.
@@ -34,7 +34,7 @@ Each step checks first and prints whether it acted or skipped, so running it aga
 
 ### The one manual step
 
-Google sign-in needs an OAuth client, and no public API creates one for a personal project. Open the [sign-in providers page](https://console.firebase.google.com/project/avi-interview-prep/authentication/providers), click **Get started** if shown, then **Add new provider > Google > Enable**, pick a support email and **Save**. Run `pnpm setup:gcp` again: it confirms the provider is on and adds the authorized domains.
+Google sign-in needs an OAuth client, and no public API creates one for a personal project. Open the [sign-in providers page](https://console.firebase.google.com/project/avi-interview-prep/authentication/providers), click **Get started** if shown, then **Add new provider > Google > Enable**, pick a support email and **Save**. Run `bun run setup:gcp` again: it confirms the provider is on and adds the authorized domains.
 
 If the app signs in with `authDomain` set to `avi-interview-prep.web.app` (not the `firebaseapp.com` default), also add `https://avi-interview-prep.web.app/__/auth/handler` to the OAuth client's redirect URIs on the [credentials page](https://console.cloud.google.com/apis/credentials?project=avi-interview-prep).
 
@@ -53,7 +53,7 @@ Cloud Build gets its own account because new projects no longer give it a defaul
 ## Deploy
 
 ```sh
-pnpm deploy:web
+bun run deploy:web
 ```
 
 1. Builds the lessons into `dist/` and the web app into `apps/web/dist-client` and `apps/web/dist-server`

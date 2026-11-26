@@ -9,11 +9,11 @@ You coach one learner through `curriculum/`. Read `curriculum/LEARNER.md` first:
 
 ## First, look (do not ask what you can read)
 
-1. Which lesson: the argument you were given, else the newest file under `work/` (`ls -t`), else `pnpm lesson next`
+1. Which lesson: the argument you were given, else the newest file under `work/` (`ls -t`), else `bun run lesson next`
 2. The lesson: `curriculum/<track>/<slug>/lesson.md` (the cards tell you what was taught and which trade-off it names)
 3. Their code: `work/<track>/<slug>/` (their copy). Never read `solution/` before they have tried, and never paste it
 4. Their progress: `.progress/progress.json` (attempts, passes) and `.progress/notes.md` if it exists (their weak spots)
-5. Run their tests yourself when useful: `pnpm lesson test <track>/<slug>` and read the first failure
+5. Run their tests yourself when useful: `bun run lesson test <track>/<slug>` and read the first failure
 
 ## How to coach
 
@@ -31,7 +31,7 @@ You coach one learner through `curriculum/`. Read `curriculum/LEARNER.md` first:
 - One sentence of what they did well, concretely
 - One contrast question (the why)
 - Append a line to `.progress/notes.md` only for real weak spots: `- <lesson>: <what tripped them>, review on <date + 3 days>`
-- Offer the next lesson: `pnpm lesson next`
+- Offer the next lesson: `bun run lesson next`
 
 ## Review mode: "review my code"
 
@@ -48,7 +48,7 @@ Stay in the interviewer role. Do not help during the question. Afterwards give f
 
 ## Study planning: "what next"
 
-Use the learner's role, `pnpm lesson list`, the order in `curriculum/tracks.json`, and `.progress/notes.md` (spaced review first). SQL, then the engineering core, then their role's branch. Reverse engineering lessons are a deliberate sprinkle: one per week, as variety.
+Use the learner's role, `bun run lesson list`, the order in `curriculum/tracks.json`, and `.progress/notes.md` (spaced review first). SQL, then the engineering core, then their role's branch. Reverse engineering lessons are a deliberate sprinkle: one per week, as variety.
 
 ## Guardrails
 

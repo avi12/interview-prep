@@ -245,7 +245,7 @@ Close the design in one sentence. The machine has four real states, so each is a
 
 The tests add a new coin and new purchase rules **in the test**. Your code must accept them unchanged.
 
-Run `pnpm lesson test oop/10-lld-vending-machine`.
+Run `bun run lesson test oop/10-lld-vending-machine`.
 
 ```narrate
 Implement the vending machine with four states: idle, has money, dispensing and out of stock, each as its own object. Give change and refunds with the largest coin first. If the dispenser rejects, refund everything, keep the stock, and go back to idle. Restocking revives an out of stock machine. The tests add new coins and purchase rules, so your code must accept them unchanged. Press Run my tests when you are ready.

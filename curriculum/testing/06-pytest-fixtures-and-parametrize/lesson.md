@@ -166,7 +166,7 @@ Open `test_pricing.py`. `pricing.py` sits beside it; read it, do not change it. 
 | `Cart.total_cents(discount=0)` | discount percent first, then tax from env var `TAX_PERCENT` (unset means 0) |
 | `discount_percent(code, path)` | reads a JSON file like `{"SAVE10": 10}`. Codes ignore case. Unknown code or missing file: 0 |
 
-Run `pnpm lesson test testing/06-pytest-fixtures-and-parametrize`. You need 10 or more tests, using a fixture, `parametrize`, `tmp_path` and `monkeypatch`. They must pass on the correct code and fail on **16 buggy copies**.
+Run `bun run lesson test testing/06-pytest-fixtures-and-parametrize`. You need 10 or more tests, using a fixture, `parametrize`, `tmp_path` and `monkeypatch`. They must pass on the correct code and fail on **16 buggy copies**.
 
 ```narrate
 You write the tests for the pricing module, and you leave the module itself alone. Cover shipping, the cart, discounts, and tax. Write ten or more tests that use a fixture, parametrize, a temporary path, and monkeypatch. They must pass on the correct code and fail on all sixteen buggy copies. Press Run my tests when you are ready.

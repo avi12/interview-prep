@@ -304,7 +304,7 @@ Open `visibility_queue.py` and implement `VisibilityQueue(visibility_timeout, ma
 - If a visible message was already received `max_receives` times, move it to `dead_letters` and look at the next one
 - `ack(id)` deletes it and returns `True`, or `False` if unknown. `nack(id)` makes it visible now
 
-Run the tests from the Run button, or `pnpm lesson test systemdesign/06-queues-and-async-work`.
+Run the tests from the Run button, or `bun run lesson test systemdesign/06-queues-and-async-work`.
 
 ```narrate
 Your task is to build a queue with a visibility timeout. Send returns a new id. Receive returns the oldest visible message, hides it for the timeout, and counts the receive. A message received too many times moves to the dead letters. Ack deletes a message, and nack makes it visible again now. Press Run my tests when you are ready.

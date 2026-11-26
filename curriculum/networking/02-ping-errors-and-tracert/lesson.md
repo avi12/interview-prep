@@ -206,7 +206,7 @@ This exercise is optional: press **Skip the exercise** and the lesson still coun
 
 **`analyzeTrace(output)`** reads `tracert -d` text and returns `{ hopCount, isReached, lastReplyAddress, firstSlowHop }`. A hop is slow when its average time is at least `SLOW_JUMP_MS` above the previous answering hop. `firstSlowHop` is its number, or `null`.
 
-Run `pnpm lesson test networking/02-ping-errors-and-tracert`.
+Run `bun run lesson test networking/02-ping-errors-and-tracert`.
 
 ```video
 id: 5n1I6476G9M

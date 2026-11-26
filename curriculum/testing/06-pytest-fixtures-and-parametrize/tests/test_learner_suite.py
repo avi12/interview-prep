@@ -19,7 +19,7 @@ reference_source = (LESSON_DIR / "starter" / SUBJECT_FILE).read_text(encoding="u
 @pytest.fixture(scope="module")
 def outcomes():
     if not suite_path.exists():
-        pytest.fail(f"Missing {SUITE_FILE}. Run: pnpm lesson open {LESSON_DIR.parent.name}/{LESSON_DIR.name}")
+        pytest.fail(f"Missing {SUITE_FILE}. Run: bun run lesson open {LESSON_DIR.parent.name}/{LESSON_DIR.name}")
     sources = [reference_source, *(apply_mutant(reference_source, mutant) for mutant in PRICING_MUTANTS)]
     return run_all(suite_path.parent, SUITE_FILE, SUBJECT_FILE, sources)
 

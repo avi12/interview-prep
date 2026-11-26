@@ -256,7 +256,7 @@ This one is a tangent, and it is worth doing if you want to feel how the ladder 
 
 **`diagnose({ adapter, pings })`** walks the ping ladder and returns one `VERDICT`. `pings` says which rungs got a reply.
 
-Run `pnpm lesson test networking/01-how-a-device-is-identified`.
+Run `bun run lesson test networking/01-how-a-device-is-identified`.
 
 ```narrate
 This last part is a tangent, and it is optional in spirit. Write two functions. The first reads the output of the network adapter listing and returns the host name, address, hardware address, gateway and whether automatic addressing is on, for the active adapter. The second walks the ping ladder and returns one verdict. Press Run my tests when you are ready.

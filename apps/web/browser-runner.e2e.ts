@@ -99,14 +99,14 @@ function newestHeadlessShell() {
     }
   }
   throw new Error(
-    `No Chrome found. Set ${CHROME_ENV} or run: pnpm -C apps/web exec playwright-core install chromium-headless-shell`
+    `No Chrome found. Set ${CHROME_ENV} or run: cd apps/web && bunx playwright-core install chromium-headless-shell`
   );
 }
 
 function assertBuilt() {
   for (const path of [RUNNER_KIT_FILE_NAME, EnginePath.ESBUILD_WASM, EnginePath.PYODIDE_DIR, EnginePath.PGLITE_DIR]) {
     if (!existsSync(resolve(RUNNER_DIST_DIR, path))) {
-      throw new Error(`Missing ${path} in ${RUNNER_DIST_DIR}. Run: pnpm build && pnpm build:engines`);
+      throw new Error(`Missing ${path} in ${RUNNER_DIST_DIR}. Run: bun run build && bun run build:engines`);
     }
   }
 }

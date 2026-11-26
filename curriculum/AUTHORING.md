@@ -24,7 +24,7 @@ Reading-only lessons use `lang: none` and need no starter, solution or tests.
 
 Frontmatter: `title`, `lang` (`ts` | `py` | `sql` | `none`), `minutes` (5-60, honest), `level` (`junior` | `mid`), `roles` (ids from `roles.json`), `files` (the files the learner edits, first one opens), `sources` (real URLs you read, official docs first).
 
-Body is a list of **cards**. A card starts at `## Title`. Rules enforced by `pnpm verify`:
+Body is a list of **cards**. A card starts at `## Title`. Rules enforced by `bun run verify`:
 
 - 4 or more cards. The last card of an exercise lesson is exactly `## Your turn`
 - At most **130 words of prose per card** (code, tables and diagrams do not count). Short cards are the whole point
@@ -82,7 +82,7 @@ Progressive nudge. The first is gentle, the last nearly gives it away.
   - SQL: `import { runSeeded } from "#kit/db.ts"` (real Postgres via PGlite; `openDb` and `runQueryFile` are the pieces). The learner writes a `.sql` file. Run it on **two different datasets** so a hard-coded answer fails. Pass `numericColumns` and `dayColumns` to `runSeeded` instead of writing your own `Number(...)` row mapping
 - Reuse the kit before writing a helper (`curriculum/_kit/`): `random.ts` (`createSeededRandom`, `createSeededPicker`), `timing.ts` (`measureMs`), `async.ts` (`createGate`, `nextTick`), `ids.ts` (`sequentialIds`), `limits.py` (`run_within`, `measure_seconds`, `Stopwatch`), `toy_embedding.py`, and `bookstore/` (the given `Money` and `DomainError` of OOP lessons 02 to 06, imported as `#kit/bookstore/money.ts`). A new helper that a second lesson needs belongs there too
 - A file that is identical in `starter/` and `solution/` lives only in `starter/`: the solution is laid over a copy of the starter before the tests run
-- The **starter must fail** the tests and the **solution must pass** them. `pnpm verify <track>` checks both
+- The **starter must fail** the tests and the **solution must pass** them. `bun run verify <track>` checks both
 - Tests must prove the lesson's point. If complexity is the point (brute force vs hash map), include a size where the naive version times out
 - Tests have readable names that say what behavior failed. Test the behavior, not the implementation
 - Deterministic: no network, no real clocks (inject them), no randomness without a seed, no real LLM calls (use scripted fakes), no files outside the lesson
@@ -97,7 +97,7 @@ Derived from the project's `AGENTS.md`. In short: early returns and minimal nest
 ## Verify before you finish
 
 ```
-pnpm verify <track>          # structure + solution passes + starter fails
+bun run verify <track>          # structure + solution passes + starter fails
 ```
 
 Everything must be green. Do not run git; the maintainer commits. Do not edit files outside your own track folders.

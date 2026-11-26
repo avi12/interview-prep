@@ -140,7 +140,7 @@ Open `invoices.ts` in your copy. It has three **vulnerable** handlers: `getInvoi
 
 Users read their own. Auditors and admins read all. Only admins delete someone else's. `listInvoices` returns only what the caller may read.
 
-Run the tests from the Run button, or `pnpm lesson test auth/06-authorization-and-idor`.
+Run the tests from the Run button, or `bun run lesson test auth/06-authorization-and-idor`.
 
 ```narrate
 Your turn. Three invoice handlers are vulnerable, and your job is to fix them. Users read their own invoices, auditors and admins read all of them, and only admins delete someone else's. A missing invoice and one you may not read must look exactly the same, a not found. The list must return only what the caller may read. Press Run my tests when you are ready.

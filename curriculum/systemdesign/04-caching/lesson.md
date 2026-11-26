@@ -349,7 +349,7 @@ Open `lru_cache.py` and implement `LRUCache(capacity)`.
 - `put(key, value)` stores it. Updating a key counts as a use. When over capacity, drop the **least recently used** key
 - Both must be O(1). `OrderedDict` is fine, or build the linked list yourself
 
-Run the tests from the Run button, or `pnpm lesson test systemdesign/04-caching`.
+Run the tests from the Run button, or `bun run lesson test systemdesign/04-caching`.
 
 ```narrate
 Your task is to build a least recently used cache. A get returns the value or minus one when missing, and counts as a use. A put stores the value, counts as a use, and drops the least recently used key when over capacity. Both operations must be constant time. Press Run my tests when you are ready.

@@ -154,7 +154,7 @@ export async function activateCourse({
     const page = lesson ? await host.readCourseFile(lesson.html) : null;
     const isLessonPageMissing = !lesson || page === null;
     if (isLessonPageMissing) {
-      return vscode.window.showErrorMessage(`No lesson ${id}. Run: pnpm build`);
+      return vscode.window.showErrorMessage(`No lesson ${id}. Run: bun run build`);
     }
 
     showLesson({

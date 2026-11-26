@@ -236,7 +236,7 @@ Open `inventory.py`. It works for happy paths but nothing guards it. Make it:
 - `Inventory`: reject a duplicate Sku, `skus()` sorted, `len()` and `in` work
 - `PricingHook`: a `typing.Protocol`. The tests pass plain objects that inherit nothing
 
-Run `pnpm lesson test oop/08-pythonic-oop`.
+Run `bun run lesson test oop/08-pythonic-oop`.
 
 ```narrate
 Make the inventory module safe. The stock code is a frozen, ordered value that rejects a bad format. An item's quantity must be a whole number of zero or more, checked on creation and on every assignment. Taking more than is in stock raises an error and changes nothing. The inventory rejects duplicates, and the pricing hook is a protocol, so plain objects work without inheriting anything. Press Run my tests when you are ready.

@@ -21,7 +21,7 @@ def impl_path(test_file, name):
 def load_impl(test_file, name):
     path = impl_path(test_file, name)
     if not path.exists():
-        raise FileNotFoundError(f"Missing {name}. Run: pnpm lesson open {_lesson_id(test_file)}")
+        raise FileNotFoundError(f"Missing {name}. Run: bun run lesson open {_lesson_id(test_file)}")
     spec = importlib.util.spec_from_file_location(path.stem, path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

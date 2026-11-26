@@ -155,7 +155,7 @@ why: A green run on broken code means no test depends on that behavior, so add o
 
 Open `slugify.test.ts` in your copy. `slugify.ts` sits next to it. Read it, but do not change it: **you write the tests**.
 
-Run `pnpm lesson test testing/01-anatomy-of-a-test`. The check runs your file against the correct code, which must pass. Then it runs 8 buggy copies, each with one bug. Your tests must go red on every one.
+Run `bun run lesson test testing/01-anatomy-of-a-test`. The check runs your file against the correct code, which must pass. Then it runs 8 buggy copies, each with one bug. Your tests must go red on every one.
 
 - At least 6 tests
 - Names of 3 or more words, all different

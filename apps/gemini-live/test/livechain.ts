@@ -1,7 +1,7 @@
 /*
  * Gemini Live, the extension's half, in a real browser with the built extension loaded.
  *
- *   pnpm test:chain        (builds, serves a fake VS Code, launches Chrome for Testing, runs this)
+ *   bun run test:chain        (builds, serves a fake VS Code, launches Chrome for Testing, runs this)
  *
  * or by hand, with the extension built for that origin and loaded into a Chrome for Testing
  * started with --remote-debugging-port:

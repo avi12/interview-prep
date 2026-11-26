@@ -3,6 +3,9 @@
   "private": true,
   "description": "Hands-on interview prep: lessons, exercises and a VS Code in the browser trainer",
   "license": "Apache-2.0",
+  "workspaces": [
+    "apps/*"
+  ],
   "type": "module",
   "imports": {
     "#scripts/*": "./scripts/*",
@@ -19,14 +22,14 @@
     "lesson": "node scripts/lesson.ts",
     "build": "node scripts/build-lessons.ts",
     "build:engines": "node scripts/build-runner-engines.ts",
-    "test:browser-runner": "pnpm -C apps/web test:browser-runner",
+    "test:browser-runner": "bun run --cwd apps/web test:browser-runner",
     "verify": "node scripts/verify.ts",
     "start": "node scripts/start.ts",
     "dev": "node scripts/dev.ts",
     "setup:gcp": "node scripts/setup-gcp.ts",
     "deploy:web": "node scripts/deploy-web.ts",
     "release:gemini-live": "node scripts/release-gemini-live.ts",
-    "svelte:check": "pnpm -C apps/gemini-live svelte:check",
+    "svelte:check": "bun run --cwd apps/gemini-live svelte:check",
     "typecheck": "tsrs -p tsconfig.json && tsrs -p tsconfig.solutions.json",
     "fallow": "fallow audit --base HEAD",
     "lint": "avi12-lint",
@@ -41,32 +44,35 @@
     "zod": "^4.0.0"
   },
   "devDependencies": {
+    "@ast-grep/cli": "0.51.2",
     "@types/node": "^24.0.0",
-    "avi12-lint": "github:avi12/lint-config#v0.11.0&path:/packages/avi12-lint",
     "esbuild": "^0.25.12",
     "eslint": "^10.13.0",
-    "eslint-config-avi12": "github:avi12/lint-config#v0.11.0&path:/packages/eslint-config",
     "eslint-plugin-svelte": "^3.23.1",
     "fallow": "2.103.0",
-    "fallow-config-avi12": "github:avi12/lint-config#v0.11.0&path:/packages/fallow-config",
+    "globals": "^17.13.0",
+    "lint-config": "github:avi12/lint-config#v0.12.0",
     "oxfmt": "^0.78.0",
-    "oxfmt-config-avi12": "github:avi12/lint-config#v0.11.0&path:/packages/oxfmt-config",
     "oxlint": "1.90.0",
-    "oxlint-config-avi12": "github:avi12/lint-config#v0.11.0&path:/packages/oxlint-config",
-    "oxlint-plugin-naming": "github:avi12/lint-config#v0.11.0&path:/packages/oxlint-plugin-naming",
     "postcss": "^8.5.30",
     "postcss-html": "^1.8.1",
     "stylelint": "^17.16.0",
-    "stylelint-config-avi12": "github:avi12/lint-config#v0.11.0&path:/packages/stylelint-config",
+    "stylelint-config-ccb": "^3.32.0",
     "stylelint-config-standard": "^40.0.0",
     "svelte": "^5.57.2",
     "svelte-eslint-parser": "^1.9.0",
     "tsrs": "0.25.0-ts7.1.0-beta",
     "typescript": "^5.9.0",
+    "typescript-eslint": "^8.72.1",
     "vitest": "^3.2.0"
   },
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "pnpm@11.13.1"
+  "packageManager": "bun@1.4.5",
+  "trustedDependencies": [
+    "@ast-grep/cli",
+    "esbuild",
+    "fallow"
+  ]
 }

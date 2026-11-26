@@ -88,7 +88,7 @@ export function defineMutationCheck({
   describe(`your tests in ${suiteFile}`, () => {
     beforeAll(async () => {
       if (!kitHost.isFile(suitePath)) {
-        throw new Error(`Missing ${suiteFile}. Run: pnpm lesson open ${lessonIdOf(testUrl)}`);
+        throw new Error(`Missing ${suiteFile}. Run: bun run lesson open ${lessonIdOf(testUrl)}`);
       }
 
       outcomes = await kitHost.runSuitesWithSubjects({

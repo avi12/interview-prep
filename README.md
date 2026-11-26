@@ -8,20 +8,20 @@ Created by [Avi](https://avi12.com).
 
 ## Requirements
 
-- Node 24 or newer, and pnpm
+- Node 24 or newer, and Bun
 - Python 3.13 with `pip install -r requirements.txt` (for the Python lessons)
 - VS Code with its `code` command on your PATH (the trainer runs `code serve-web`)
 
 ## Run it
 
 ```sh
-pnpm install
-pnpm start            # builds lessons, installs the extension, opens VS Code in the browser
+bun install
+bun run start            # builds lessons, installs the extension, opens VS Code in the browser
 ```
 
 VS Code opens with the next unfinished lesson on the right and your exercise file on the left. First time only: click **Trust** when VS Code asks (it is your own folder, served only to this machine, behind a token). The URL keeps the same token between runs, so you can bookmark it.
 
-Press **Run my tests** in the lesson, or `pnpm lesson test <track>/<lesson>`. A results table next to the test output lists each failing test with its input, the expected value and what your code returned. Pass and the next lesson opens. A run that never finishes (an infinite loop in your code) is stopped after 90 seconds with a hint.
+Press **Run my tests** in the lesson, or `bun run lesson test <track>/<lesson>`. A results table next to the test output lists each failing test with its input, the expected value and what your code returned. Pass and the next lesson opens. A run that never finishes (an infinite loop in your code) is stopped after 90 seconds with a hint.
 
 ## Hosted version
 
@@ -57,11 +57,11 @@ https://github.com/user-attachments/assets/5054318b-fd63-47ef-8363-2ae6b4b1abcf
 | `curriculum/<track>/<NN-slug>/`                     | `lesson.md`, `starter/`, `solution/`, `tests/`                                                                                      |
 | `curriculum/_kit/`                                  | helpers lessons share: implementation loading, Postgres (PGlite), fake LLM, mutation checks, seeded random, timing, bookstore Money |
 | `curriculum/LEARNER.md`                             | who the course is written for                                                                                                       |
-| `curriculum/AUTHORING.md`                           | how to write a lesson (enforced by `pnpm verify`)                                                                                   |
+| `curriculum/AUTHORING.md`                           | how to write a lesson (enforced by `bun run verify`)                                                                                |
 | `curriculum/tracks.json`, `roles.json`, `path.json` | tracks, target roles and the study order                                                                                            |
 | `work/`                                             | your copies of the exercises (git-ignored)                                                                                          |
 | `.progress/`                                        | what you passed (git-ignored)                                                                                                       |
-| `scripts/`                                          | CLI (`pnpm lesson`), build, verify, start; `scripts/lib` holds the shared helpers                                                   |
+| `scripts/`                                          | CLI (`bun run lesson`), build, verify, start; `scripts/lib` holds the shared helpers                                                |
 | `apps/vscode-ext/`                                  | the VS Code extension                                                                                                               |
 | `apps/web/`                                         | the hosted version: VS Code in the browser, in-browser test runner, server and sign-in                                              |
 | `apps/gemini-live/`                                 | the Gemini Live bridge                                                                                                              |
@@ -70,12 +70,12 @@ https://github.com/user-attachments/assets/5054318b-fd63-47ef-8363-2ae6b4b1abcf
 ## Commands
 
 ```sh
-pnpm lesson list | next | open <id> | test <id> | reset <id>
-pnpm verify [track]        # every solution passes, every starter fails, structure rules hold
-pnpm typecheck             # scripts, curriculum and every solution (run pnpm verify first)
-pnpm dev                   # pnpm start that rebuilds on save, for working on the trainer itself
-pnpm build                 # lessons -> dist/
-pnpm deploy:web            # build and release the hosted version
+bun run lesson list | next | open <id> | test <id> | reset <id>
+bun run verify [track]        # every solution passes, every starter fails, structure rules hold
+bun run typecheck             # scripts, curriculum and every solution (run bun run verify first)
+bun run dev                   # bun run start that rebuilds on save, for working on the trainer itself
+bun run build                 # lessons -> dist/
+bun run deploy:web            # build and release the hosted version
 ```
 
 Some lessons are reading and quiz only (`lang: none`), such as the help desk lesson, and need no exercise.
@@ -84,7 +84,7 @@ Some lessons are reading and quiz only (`lang: none`), such as the help desk les
 
 - Short cards (130 words max), a picture on each, a voice that walks it: the course is built for someone who loses the thread in long text
 - Every lesson names the rejected alternative and its cost, because interviews ask "why not X?"
-- Every exercise ships a failing starter and a passing solution, checked by `pnpm verify`, so a green test means something
+- Every exercise ships a failing starter and a passing solution, checked by `bun run verify`, so a green test means something
 - SQL runs on real Postgres in-process (PGlite), AI exercises use a scripted fake model, so nothing needs a key or a network
 
 The default order puts SQL first, then tests and APIs, then each role's branch. Change it in `curriculum/path.json`.
@@ -94,7 +94,7 @@ The default order puts SQL first, then tests and APIs, then each role's branch. 
 The course is data in `curriculum/`, so you can add lessons, tracks and roles, or retarget it to another job or subject, without touching the tooling.
 
 - **With a coding agent:** ask it to extend the curriculum. Claude Code has the `/extend-curriculum` skill, and other agents read `AGENTS.md`, which points to the same steps
-- **By hand:** follow `.claude/skills/extend-curriculum/SKILL.md`, then `curriculum/AUTHORING.md`. `pnpm verify` tells you when a lesson is right
+- **By hand:** follow `.claude/skills/extend-curriculum/SKILL.md`, then `curriculum/AUTHORING.md`. `bun run verify` tells you when a lesson is right
 
 ## License
 

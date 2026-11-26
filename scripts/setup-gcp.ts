@@ -736,7 +736,7 @@ const rulesStep: Step = {
   }
 };
 
-const AUTH_MANUAL_STEP = `Open ${AUTH_CONSOLE_URL}, click "Get started" if shown, then Add new provider > Google > Enable > pick a support email > Save. That click creates the OAuth client Google sign-in needs, which no public API can do for a consumer project. Then rerun pnpm setup:gcp to confirm it`;
+const AUTH_MANUAL_STEP = `Open ${AUTH_CONSOLE_URL}, click "Get started" if shown, then Add new provider > Google > Enable > pick a support email > Save. That click creates the OAuth client Google sign-in needs, which no public API can do for a consumer project. Then rerun bun run setup:gcp to confirm it`;
 
 const enableGoogleRequest: RequestSpec = {
   method: HTTP_METHOD.PATCH,
@@ -855,5 +855,5 @@ if (manualSteps.length > 0) {
 }
 
 if (!isDryRun) {
-  console.log("\nSetup finished. Deploy with: pnpm deploy:web");
+  console.log("\nSetup finished. Deploy with: bun run deploy:web");
 }

@@ -107,7 +107,7 @@ Open `twoSum.ts` in your copy and make the tests pass. The file exports `twoSum(
 - One loop, one `Map`
 - Return `[]` if nothing matches. The tests check this, because a function should say what it does when it fails
 
-Run the tests from the Run button, or `pnpm lesson test foundations/01-two-sum`.
+Run the tests from the Run button, or `bun run lesson test foundations/01-two-sum`.
 
 ```narrate
 Write the two sum function. It takes a list of numbers and a target, and returns the two positions that add up to the target. Use one loop and one map. If nothing matches, return an empty list. Press Run my tests when you are ready.

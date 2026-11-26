@@ -214,7 +214,7 @@ Open `money.ts` and `cart.ts`. They work, but they leak. Make the tests pass **w
 - `lines` returns a snapshot, and `add` keeps its own copy
 - Unknown isbn in `remove` or `changeQuantity` throws. A price in another currency throws
 
-Run `pnpm lesson test oop/01-model-the-domain`.
+Run `bun run lesson test oop/01-model-the-domain`.
 
 ```narrate
 Your job is to stop the bookstore money and cart classes from leaking. Money must hold whole cents, reject bad input, and never change after it is made. The cart must accept only quantities from one to ten, and hand out copies of its lines, not the real ones. Callers must still be able to do everything they did before. Press Run my tests when you are ready.

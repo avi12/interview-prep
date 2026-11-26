@@ -44,7 +44,7 @@ if (!chrome) {
 }
 
 console.log(`> build for ${VSCODE_ORIGIN}`);
-const build = spawnSync("pnpm exec wxt build", {
+const build = spawnSync("bunx wxt build", {
   cwd: PACKAGE_DIR,
   shell: true,
   encoding: "utf8",

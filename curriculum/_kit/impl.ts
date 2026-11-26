@@ -45,7 +45,7 @@ export async function loadImpl<T extends object = Record<string, unknown>>({
     file
   });
   if (!kitHost.isFile(path)) {
-    throw new Error(`Missing ${file}. Run: pnpm lesson open ${lessonIdOf(testUrl)}`);
+    throw new Error(`Missing ${file}. Run: bun run lesson open ${lessonIdOf(testUrl)}`);
   }
 
   const loaded = await kitHost.importModule(path);

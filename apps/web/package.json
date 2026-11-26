@@ -6,11 +6,11 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
-    "dev": "pnpm -C ../vscode-ext build && vite",
-    "build": "pnpm -C ../vscode-ext build && vite build && node build-server.ts",
+    "dev": "bun run --cwd ../vscode-ext build && vite",
+    "build": "bun run --cwd ../vscode-ext build && vite build && node build-server.ts",
     "start": "node dist-server/server.js",
     "test": "vitest run",
-    "test:browser-runner": "pnpm -w build && pnpm -w build:engines && vitest run -c vitest.browser-runner.config.ts",
+    "test:browser-runner": "bun run --cwd ../.. build && bun run --cwd ../.. build:engines && vitest run -c vitest.browser-runner.config.ts",
     "compile": "tsrs --noEmit -p tsconfig.json"
   },
   "dependencies": {

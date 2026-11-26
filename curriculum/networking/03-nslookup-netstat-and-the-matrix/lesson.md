@@ -235,7 +235,7 @@ This exercise is optional: press **Skip the exercise** and the lesson still coun
 
 **`firstCommand(symptom)`** returns the `FIRST_COMMAND` that the matrix gives for a `SYMPTOM`.
 
-Run `pnpm lesson test networking/03-nslookup-netstat-and-the-matrix`.
+Run `bun run lesson test networking/03-nslookup-netstat-and-the-matrix`.
 
 ```video
 id: 59umwyoOniU

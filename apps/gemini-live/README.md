@@ -10,8 +10,8 @@ The design is ported from `learn-math-5-units/apps/extension` (the same author's
 ## Install
 
 ```
-pnpm install                                   # repo root
-pnpm --filter @interview-prep/gemini-live build
+bun install                                   # repo root
+bun run --filter @interview-prep/gemini-live build
 ```
 
 Then in Chrome: `chrome://extensions`, turn on Developer mode, Load unpacked, pick `apps/gemini-live/.output/chrome-mv3`.
@@ -31,7 +31,7 @@ Both files install the same way. Chrome on Windows and macOS may turn off a `.cr
 
 The extension tells the trainer it is installed by setting `data-gemini-live-version` on the page's `<html>` (`src/entrypoints/install-marker.content.ts`), and the page hides the steps in CSS. It reads nothing from the page.
 
-To publish a new release, bump `version` in `apps/gemini-live/package.json` and run `pnpm release:gemini-live` at the repo root (`--dry-run` builds everything and prints the `gh` commands instead). The `.crx` is signed with the key at `GEMINI_LIVE_CRX_KEY`, by default `~/.config/interview-prep/gemini-live.pem`, created on first run. Keep it outside the repo and back it up.
+To publish a new release, bump `version` in `apps/gemini-live/package.json` and run `bun run release:gemini-live` at the repo root (`--dry-run` builds everything and prints the `gh` commands instead). The `.crx` is signed with the key at `GEMINI_LIVE_CRX_KEY`, by default `~/.config/interview-prep/gemini-live.pem`, created on first run. Keep it outside the repo and back it up.
 
 ## Use your own API key
 
@@ -46,10 +46,10 @@ Usage is billed to the key's Google Cloud project under the [Gemini API pricing]
 ## Develop
 
 ```
-pnpm --filter @interview-prep/gemini-live dev
+bun run --filter @interview-prep/gemini-live dev
 ```
 
-This builds a development copy into `.output/chrome-mv3-dev` and starts its own Chrome for Testing (the newest in `~/.cache/puppeteer/chrome`, or set `CHROME_FOR_TESTING`) with a profile of its own in `apps/gemini-live/.dev-profile`. It loads the extension there and opens VS Code: the full trainer URL when `pnpm start` has saved its token, otherwise just the origin. Sign in to Google once in that window; the profile keeps it. The extension id is the same as the installed one, so the mic key helper works there too.
+This builds a development copy into `.output/chrome-mv3-dev` and starts its own Chrome for Testing (the newest in `~/.cache/puppeteer/chrome`, or set `CHROME_FOR_TESTING`) with a profile of its own in `apps/gemini-live/.dev-profile`. It loads the extension there and opens VS Code: the full trainer URL when `bun run start` has saved its token, otherwise just the origin. Sign in to Google once in that window; the profile keeps it. The extension id is the same as the installed one, so the mic key helper works there too.
 
 Every save under `src`, `public`, the config files or `scripts/lib` rebuilds, and the reload follows what the build actually changed:
 
@@ -68,7 +68,7 @@ Close the Chrome for Testing window or press Ctrl+C to stop.
 
 ## Use
 
-1. `pnpm start` at the repo root. It prints the VS Code URL (`http://127.0.0.1:8765/?tkn=...`) and opens your default browser. If that is not the Chrome with the extension, run `pnpm start --no-open` and paste the URL into Chrome yourself.
+1. `bun run start` at the repo root. It prints the VS Code URL (`http://127.0.0.1:8765/?tkn=...`) and opens your default browser. If that is not the Chrome with the extension, run `bun run start --no-open` and paste the URL into Chrome yourself.
 2. A **Start voice tutor** button now sits at the bottom right of the VS Code page itself, with the tutor's status beside it. The popup does the same and also holds the language. Start is refused until a tab on `http://127.0.0.1:8765` exists.
 3. Pick the tutor language (English by default, Hebrew optional). It applies to the next session.
 4. Press Start. Allow the microphone in the Gemini window when Chrome asks.
@@ -109,9 +109,9 @@ The client only pulls a new picture and page content when the shared tab's id ch
 ## Tests
 
 ```
-pnpm --filter @interview-prep/gemini-live compile     # wxt prepare + tsc
-pnpm --filter @interview-prep/gemini-live test        # unit tests (title parsing, brief, message validation)
-pnpm --filter @interview-prep/gemini-live test:chain  # the whole chain in a real browser
+bun run --filter @interview-prep/gemini-live compile     # wxt prepare + tsc
+bun run --filter @interview-prep/gemini-live test        # unit tests (title parsing, brief, message validation)
+bun run --filter @interview-prep/gemini-live test:chain  # the whole chain in a real browser
 ```
 
 `test:chain` builds the extension for a throwaway origin, serves a fake VS Code there, launches Chrome for Testing (found in `~/.cache/puppeteer/chrome`, or set `CHROME_FOR_TESTING`) with a fresh profile, and answers every request to `gemini.google.com` with `test/glic.test.html`, a stand-in for the Gemini client. It then drives the popup and checks the whole path: the brief typed with trusted keys, Live, pictures that really show the page, no picture when VS Code is hidden or navigated away, a renamed tab, Live breaking and recovering, Stop, the Hebrew brief, a signed-out Gemini, and the VS Code tab closing. It stops only the browser it started, by pid.
@@ -125,6 +125,6 @@ pnpm --filter @interview-prep/gemini-live test:chain  # the whole chain in a rea
 - **The lesson name comes from the tab title only.** The extension cannot read `.progress/progress.json` or `dist/index.json`. A non-file page (Welcome, Settings) is treated as "most likely the lesson", and the screenshot settles it.
 - **Chrome shows its "is debugging this browser" bar** on the Gemini window for the few seconds the brief takes to type.
 - **Typing the brief uses key events one by one.** About 1,300 characters took about a second in the stand-in; the real page may be slower.
-- Chrome only. Changing the port means building with `VSCODE_ORIGIN=http://127.0.0.1:<port> pnpm build`.
+- Chrome only. Changing the port means building with `VSCODE_ORIGIN=http://127.0.0.1:<port> bun run build`.
 - The Gemini window is placed at the top right of the VS Code window. If Chrome refuses that position (it must be at least half on a screen), it opens wherever Chrome puts it.
 - Live may be refused by Google (sign-in, region, usage limits). The popup shows the reason it could see.

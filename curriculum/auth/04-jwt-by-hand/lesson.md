@@ -220,7 +220,7 @@ Open `jwt.ts` in your copy. Write the two functions with strict checks.
 
 The tests forge tokens by hand: tampered, expired, `alg: none`, and an HS512 token with a perfectly valid signature.
 
-Run the tests from the Run button, or `pnpm lesson test auth/04-jwt-by-hand`.
+Run the tests from the Run button, or `bun run lesson test auth/04-jwt-by-hand`.
 
 ```narrate
 Your turn. Write a function that signs a token and a function that verifies one, with strict checks. Verification must reject a wrong algorithm, a bad signature, an expired token, and the wrong issuer or audience, and it throws on any failure. Both functions also refuse a secret shorter than thirty two bytes. The tests forge tokens by hand, so check the algorithm before you trust anything. Press Run my tests when you are ready.

@@ -330,5 +330,5 @@ export function findLesson(id: string) {
     throw new Error(`${broken.id}: ${broken.error}`);
   }
 
-  throw new Error(`No lesson "${id}". Run: pnpm lesson list`);
+  throw new Error(`No lesson "${id}". Run: bun run lesson list`);
 }

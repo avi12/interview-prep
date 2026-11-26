@@ -13,7 +13,7 @@
   "scripts": {
     "build": "node esbuild.mjs",
     "test": "vitest run",
-    "package": "pnpm build && vsce package --no-dependencies --allow-missing-repository --skip-license -o interview-prep.vsix"
+    "package": "bun run build && vsce package --no-dependencies --allow-missing-repository --skip-license -o interview-prep.vsix"
   },
   "dependencies": {
     "@vscode-elements/elements": "^2.5.1"
@@ -232,7 +232,7 @@
         "interviewPrep.hotReload": {
           "type": "boolean",
           "default": false,
-          "description": "Refresh lessons and reload the extension when their built files change (used by pnpm dev)"
+          "description": "Refresh lessons and reload the extension when their built files change (used by bun run dev)"
         }
       }
     },

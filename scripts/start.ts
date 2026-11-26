@@ -82,8 +82,8 @@ const IS_BUILT =
   }) &&
   runStep({
     label: "package extension",
-    command: "pnpm",
-    args: ["package"],
+    command: "bun",
+    args: ["run", "package"],
     cwd: EXTENSION_DIR
   });
 if (!IS_BUILT) {

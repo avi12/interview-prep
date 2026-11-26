@@ -112,7 +112,7 @@ function renderExerciseActions(lesson: Lesson) {
   })}${actionButton({
     action: PanelAction.RESET_EXERCISE,
     label: "Reset"
-  })}<span class="cli">pnpm lesson test ${escapeHtml(lesson.id)}</span></p>`;
+  })}<span class="cli">bun run lesson test ${escapeHtml(lesson.id)}</span></p>`;
 }
 
 function renderReadingActions(lesson: Lesson) {
@@ -120,7 +120,7 @@ function renderReadingActions(lesson: Lesson) {
     action: PanelAction.MARK_DONE,
     label: "Done - next lesson",
     isPrimary: true
-  })}<span class="cli">pnpm lesson done ${escapeHtml(lesson.id)}</span></p>`;
+  })}<span class="cli">bun run lesson done ${escapeHtml(lesson.id)}</span></p>`;
 }
 
 function renderBlock({ block, hintCounter, quizId }: { block: Block; hintCounter: { count: number }; quizId: string }) {

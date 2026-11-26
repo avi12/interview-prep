@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
-FROM node:24-slim AS server-deps
+FROM oven/bun:1.4.5-slim AS server-deps
 WORKDIR /deps
 COPY apps/web/dist-server/package.json ./
-RUN npm install --omit=dev --no-audit --no-fund --ignore-scripts && npm cache clean --force
+RUN bun install --production --ignore-scripts
 
 FROM node:24-slim
 ENV NODE_ENV=production \
